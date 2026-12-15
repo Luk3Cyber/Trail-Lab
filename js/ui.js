@@ -45,7 +45,7 @@ const I18N = {
     loading_sentieri: "Caricamento sentieri...",
     // Pagina Dettaglio
     det_page_title: "Scheda Tecnica Sentiero",
-    det_page_sub: "Dati altimetrici del tracciato e punti d'acqua potabile nel raggio di 2 km.",
+    det_page_sub: "Dati altimetrici del tracciato e punti di interesse nel raggio di 3 km.",
     lbl_seleziona: "Seleziona tracciato",
     btn_mappa_gen: "Mappa generale",
     loading_elenco: "Caricamento elenco...",
@@ -56,8 +56,8 @@ const I18N = {
     met_lng: "Longitudine",
     note_tecniche: "Note tecniche sul tracciato",
     morfologia_settore: "Morfologia del settore",
-    mappa_loc_title: "Partenza e Punti d'Acqua",
-    fontanelle_title: "Fontanelle Potabili (2 km)",
+    mappa_loc_title: "Partenza e Punti di Interesse",
+    fontanelle_title: "Punti di Interesse (3 km)",
     attesa_coord: "In attesa delle coordinate del sentiero..."
   },
   en: {
@@ -105,7 +105,7 @@ const I18N = {
     loading_sentieri: "Loading trails...",
     // Detail page
     det_page_title: "Trail Technical Sheet",
-    det_page_sub: "Route elevation data and drinking water fountains within a 2 km radius.",
+    det_page_sub: "Route elevation data and points of interest within a 3 km radius.",
     lbl_seleziona: "Select trail",
     btn_mappa_gen: "Overview map",
     loading_elenco: "Loading list...",
@@ -116,8 +116,8 @@ const I18N = {
     met_lng: "Longitude",
     note_tecniche: "Technical route notes",
     morfologia_settore: "Sector morphology",
-    mappa_loc_title: "Trailhead & Water Points",
-    fontanelle_title: "Drinking Water Fountains (2 km)",
+    mappa_loc_title: "Trailhead & Points of Interest",
+    fontanelle_title: "Points of Interest (3 km)",
     attesa_coord: "Waiting for trail coordinates..."
   }
 };

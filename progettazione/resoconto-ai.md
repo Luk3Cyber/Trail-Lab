@@ -71,3 +71,27 @@
 * **Allineamento e dettagli UI:** corretti il disallineamento verticale della terza scheda settore in Home.
 
 
+## Sessione 4 — Collegamento database Supabase, mappe interattive e API esterna
+
+### Che cosa è stato chiesto
+* Implementazione della logica JavaScript del sito (`js/config.js`, `js/home.js`, `js/sentieri.js`, `js/dettaglio.js`) per caricare i dati reali da Supabase, gestire i quattro stati previsti dalla consegna (caricamento, dati, nessun dato, errore) e visualizzare le mappe interattive tramite Leaflet.js.
+* Integrazione di un'API esterna pubblica senza chiave nella scheda di dettaglio per recuperare i punti di interesse vicini al punto di partenza del sentiero, con gestione isolata degli eventuali errori di rete.
+
+### Che cosa è stato usato, modificato o scartato
+* **Usato:**
+  * `js/config.js` per centralizzare le chiamate REST verso Supabase (`fetchTable`), il rendering delle card sentiero e la creazione dei marker squadrati su Leaflet.
+  * `js/home.js` per popolare i tre sentieri in evidenza in Home e `js/sentieri.js` per sincronizzare mappa generale e filtri per settore e difficoltà.
+  * `js/dettaglio.js` collegato alle **Wikipedia Geosearch API** (`it.wikipedia.org/w/api.php` con parametro `origin=*`, licenza CC BY-SA 4.0) per mostrare i luoghi di interesse nel raggio di 3 km e posizionarli sulla mappa locale.
+* **Modificato:**
+  * Aggiornati i permessi SQL (`GRANT SELECT` e policy RLS per il ruolo `anon`) su Supabase e resa compatibile l'autenticazione in `js/config.js` con entrambi i formati di chiave pubblica.
+  * Normalizzato il filtro della difficoltà in `js/sentieri.js` per gestire correttamente la corrispondenza *Medio/Media* e supportare il cambio lingua dinamico IT/EN.
+* **Scartato:**
+  * **Overpass API (OpenStreetMap):** inizialmente scelta per la ricerca delle fontanelle, è stata sostituita con Wikipedia Geosearch API a causa di continui errori `406 (Not Acceptable)` e `504 (Gateway Time-out)` sui server pubblici.
+
+### Come è stato verificato
+* Test completo delle tre pagine tramite `Live Server`, verificando il caricamento dei record da Supabase, il funzionamento dei filtri e dei marker Leaflet, la risposta rapida delle API Wikipedia nella scheda dettaglio e il cambio lingua in tempo reale.
+
+### Quali problemi sono stati risolti
+* **Errore 401 / permesso negato su Supabase:** risolto assegnando esplicitamente i privilegi `GRANT SELECT` al ruolo `anon` e riallineando le policy RLS.
+* **Mancata corrispondenza nel filtro difficoltà:** risolto normalizzando le stringhe confrontate (`trim().toLowerCase()`).
+* **Instabilità dell'API esterna (errori 406 e 504):** risolto sostituendo Overpass API con le API ufficiali di Wikipedia Geosearch, stabili e compatibili CORS senza chiave.

@@ -38,7 +38,7 @@
 }
 
 /* =========================================
-   TEMA CHIARO (Inversione Palette)
+   TEMA CHIARO
    ========================================= */
 [data-theme="light"] {
   --bg-primary: #F2F5F3;
