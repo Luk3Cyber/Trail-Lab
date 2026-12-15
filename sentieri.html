@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Esplora Sentieri — Trail Lab</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a href="#contenuto-principale" class="skip-link">Salta al contenuto principale</a>
+
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <div class="brand-bar">
+        <a href="index.html" class="brand-logo">
+          <span class="brand-square" aria-hidden="true"></span>
+          <span>Trail Lab</span>
+        </a>
+        <span class="brand-coords">45.06° N / 07.75° E</span>
+      </div>
+      <nav class="main-nav" aria-label="Navigazione principale">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="sentieri.html" class="nav-link" aria-current="page">Sentieri</a>
+        <a href="dettaglio.html" class="nav-link">Scheda</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenuto-principale" class="container">
+    <div class="page-header">
+      <h1>Esplora i Sentieri</h1>
+      <p>Filtra gli itinerari per settore o difficoltà tecnica e individua i punti di partenza.</p>
+    </div>
+
+    <section class="glass-panel controls-bar" aria-label="Filtri di ricerca sentieri">
+      <div class="control-group">
+        <label for="filtro-zona">Settore collinare</label>
+        <select id="filtro-zona">
+          <option value="tutte">Tutte le zone</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label for="filtro-difficolta">Difficoltà tecnica</label>
+        <select id="filtro-difficolta">
+          <option value="tutte">Tutte le difficoltà</option>
+          <option value="Facile">Facile</option>
+          <option value="Medio">Medio</option>
+          <option value="Difficile">Difficile</option>
+        </select>
+      </div>
+
+      <button type="button" id="btn-reset-filtri" class="btn btn-secondary">Azzera filtri</button>
+    </section>
+
+    <section class="glass-panel map-wrapper" aria-labelledby="titolo-mappa-generale">
+      <div class="map-header">
+        <h2 id="titolo-mappa-generale" class="section-title" style="font-size: 1.05rem;">Mappa Punti di Partenza</h2>
+      </div>
+      <div id="map-generale" class="map-box" role="region" aria-label="Mappa interattiva dei sentieri sulla Collina di Torino"></div>
+      <p class="api-credit">
+        Cartografia &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors (licenza ODbL).
+      </p>
+    </section>
+
+    <section class="section-block" aria-labelledby="titolo-elenco">
+      <div class="section-head">
+        <h2 id="titolo-elenco" class="section-title">Elenco Itinerari</h2>
+        <span class="tech-tag"><span id="conteggio-sentieri">0</span> TRACCIATI</span>
+      </div>
+      <div id="lista-sentieri" class="trails-grid" aria-live="polite">
+        <div class="glass-panel state-box">Caricamento sentieri...</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>TRAIL LAB &mdash; COLLINA DI TORINO</p>
+      <p>Mappe e punti d'acqua &copy; OpenStreetMap contributors (ODbL)</p>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="js/config.js"></script>
+  <script src="js/sentieri.js"></script>
+</body>
+</html>

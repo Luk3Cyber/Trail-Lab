@@ -1,0 +1,772 @@
+/* Importazione Google Fonts: Display + Body + Monospace tecnico */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap');
+
+:root {
+  /* Palette Colori */
+  --bg-primary: #142221;
+  --bg-glass: rgba(26, 44, 42, 0.42);
+  --bg-glass-hover: rgba(36, 60, 57, 0.62);
+  --border-grid: rgba(164, 198, 190, 0.30);
+  --border-strong: rgba(164, 198, 190, 0.52);
+
+  --text-primary: #F2F5F3;
+  --text-secondary: #B5CCC5;
+
+  --accent-orange: #F26430;
+  --accent-orange-hover: #ff7644;
+  --text-on-accent: #142221;
+
+  /* Badge Difficoltà */
+  --badge-facile-bg: rgba(74, 222, 128, 0.16);
+  --badge-facile-text: #86efac;
+  --badge-medio-bg: rgba(251, 191, 36, 0.16);
+  --badge-medio-text: #fde047;
+  --badge-difficile-bg: rgba(242, 100, 48, 0.22);
+  --badge-difficile-text: #ff9a76;
+
+  /* Tipografia */
+  --font-heading: 'Space Grotesk', sans-serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Geometria Squadrata */
+  --radius-none: 0px;
+  --shadow-technical: 0 12px 32px rgba(0, 0, 0, 0.32);
+}
+
+/* Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Sfondo con Curve di Livello Concentriche, NON ripetute e FISSE allo scroll */
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  background-image: url('../img/curva-livello.svg');  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center center;
+  background-attachment: fixed;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Accessibilità: Focus squadrato ad alto contrasto */
+:focus-visible {
+  outline: 2px solid var(--accent-orange);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  background: var(--accent-orange);
+  color: var(--text-on-accent);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.6rem 1rem;
+  z-index: 1000;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Contenitore Principale */
+.container {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+main {
+  flex: 1;
+  padding-bottom: 5rem;
+}
+
+/* Superficie Glass Squadrata */
+.glass-panel {
+  background: linear-gradient(135deg, rgba(164, 198, 190, 0.08) 0%, var(--bg-glass) 100%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border-grid);
+  border-radius: var(--radius-none);
+  box-shadow: var(--shadow-technical);
+}
+
+/* Etichette Monospace Tecniche */
+.tech-tag {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+}
+
+/* Header & Navigazione Tecnica */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 500;
+  background: rgba(20, 34, 33, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border-grid);
+}
+
+.nav-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.brand-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.9rem 0;
+}
+
+.brand-logo {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.brand-square {
+  width: 12px;
+  height: 12px;
+  background-color: var(--accent-orange);
+  display: inline-block;
+}
+
+.brand-coords {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  display: none;
+}
+
+.main-nav {
+  display: flex;
+  border-top: 1px solid var(--border-grid);
+}
+
+.nav-link {
+  flex: 1;
+  text-align: center;
+  padding: 0.75rem 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  border-right: 1px solid var(--border-grid);
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.nav-link:last-child {
+  border-right: none;
+}
+
+.nav-link:hover {
+  color: var(--text-primary);
+  background: rgba(164, 198, 190, 0.12);
+}
+
+.nav-link[aria-current="page"] {
+  background-color: var(--accent-orange);
+  color: var(--text-on-accent);
+  font-weight: 600;
+}
+
+/* Bottoni Squadrati */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.5rem;
+  border-radius: var(--radius-none);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-primary {
+  background-color: var(--accent-orange);
+  color: var(--text-on-accent);
+  border-color: var(--accent-orange);
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-orange-hover);
+}
+
+.btn-secondary {
+  background: rgba(20, 34, 33, 0.6);
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.btn-secondary:hover {
+  background: rgba(164, 198, 190, 0.18);
+  border-color: var(--text-primary);
+}
+
+/* Hero Editoriale (Home) */
+.hero-editorial {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  border: 1px solid var(--border-grid);
+}
+
+.hero-main {
+  padding: 2rem 1.5rem;
+  border-bottom: 1px solid var(--border-grid);
+}
+
+.hero-eyebrow {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent-orange);
+  margin-bottom: 1rem;
+}
+
+.hero-main h1 {
+  font-size: 2.35rem;
+  text-transform: uppercase;
+  margin-bottom: 1.25rem;
+}
+
+.hero-main p {
+  color: var(--text-secondary);
+  max-width: 58ch;
+  font-size: 1rem;
+}
+
+.hero-side {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  background: rgba(20, 34, 33, 0.55);
+}
+
+.hero-specs {
+  list-style: none;
+  border-top: 1px solid var(--border-grid);
+}
+
+.hero-specs li {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--border-grid);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.hero-specs span:first-child {
+  color: var(--text-secondary);
+}
+
+.hero-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Intestazioni Pagina & Sezioni */
+.page-header {
+  margin: 2.25rem 0 1.5rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border-grid);
+}
+
+.page-header h1 {
+  font-size: 2rem;
+  text-transform: uppercase;
+  margin: 0.4rem 0;
+}
+
+.page-header p {
+  color: var(--text-secondary);
+}
+
+.section-block {
+  margin-top: 3rem;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--border-grid);
+}
+
+.section-title {
+  font-size: 1.35rem;
+  text-transform: uppercase;
+}
+
+/* Griglia Zone (Home) con bordi condivisi */
+.grid-3 {
+  display: grid;
+  grid-template-columns: 1fr;
+  border: 1px solid var(--border-grid);
+}
+
+.sector-card {
+  padding: 1.5rem;
+  border-bottom: 1px solid var(--border-grid);
+}
+
+.sector-card:last-child {
+  border-bottom: none;
+}
+
+.sector-num {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--accent-orange);
+  display: block;
+  margin-bottom: 0.6rem;
+}
+
+.sector-card h3 {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.sector-card p {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+/* Griglia Sentieri & Card */
+.trails-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.trail-card {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.1rem;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.trail-card:hover {
+  background: var(--bg-glass-hover);
+  border-color: var(--border-strong);
+}
+
+.trail-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.trail-zone {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  display: block;
+  margin-bottom: 0.35rem;
+}
+
+.trail-card h3 {
+  font-size: 1.25rem;
+}
+
+.trail-desc {
+  color: var(--text-secondary);
+  font-size: 0.93rem;
+}
+
+.trail-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border-top: 1px solid var(--border-grid);
+  border-bottom: 1px solid var(--border-grid);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+}
+
+.trail-metrics span {
+  padding: 0.6rem 0;
+}
+
+.trail-metrics span:first-child {
+  border-right: 1px solid var(--border-grid);
+  padding-right: 0.75rem;
+}
+
+.trail-metrics span:last-child {
+  padding-left: 0.75rem;
+}
+
+/* Badge Difficoltà Squadrati */
+.badge {
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius-none);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  font-weight: 600;
+  border: 1px solid currentColor;
+  white-space: nowrap;
+}
+
+.badge-facile {
+  background: var(--badge-facile-bg);
+  color: var(--badge-facile-text);
+}
+
+.badge-medio {
+  background: var(--badge-medio-bg);
+  color: var(--badge-medio-text);
+}
+
+.badge-difficile {
+  background: var(--badge-difficile-bg);
+  color: var(--badge-difficile-text);
+}
+
+/* Barra Filtri & Controlli Squadrati */
+.controls-bar {
+  padding: 1.25rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.control-group label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+}
+
+select {
+  background-color: #142221;
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-none);
+  padding: 0.7rem 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  width: 100%;
+}
+
+/* Contenitore Mappa Leaflet Squadrato */
+.map-wrapper {
+  margin-bottom: 2rem;
+}
+
+.map-header {
+  padding: 0.85rem 1.25rem;
+  border-bottom: 1px solid var(--border-grid);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.map-box {
+  width: 100%;
+  height: 340px;
+  border-radius: var(--radius-none);
+  z-index: 1;
+}
+
+.api-credit {
+  padding: 0.7rem 1.25rem;
+  border-top: 1px solid var(--border-grid);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+}
+
+/* Layout Pagina Dettaglio */
+.detail-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.detail-card {
+  padding: 1.5rem;
+}
+
+.telemetry-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border: 1px solid var(--border-grid);
+  margin: 1.5rem 0;
+}
+
+.telemetry-item {
+  background: rgba(20, 34, 33, 0.65);
+  padding: 0.9rem;
+  border-bottom: 1px solid var(--border-grid);
+  border-right: 1px solid var(--border-grid);
+}
+
+.telemetry-item:nth-child(2n) {
+  border-right: none;
+}
+
+.telemetry-item:nth-last-child(-n+2) {
+  border-bottom: none;
+}
+
+.telemetry-item span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: 0.25rem;
+}
+
+.telemetry-item strong {
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  color: var(--text-primary);
+}
+
+/* Lista Punti d'Acqua (API Overpass) */
+.poi-list {
+  list-style: none;
+  border: 1px solid var(--border-grid);
+  margin-top: 1rem;
+}
+
+.poi-item {
+  background: rgba(20, 34, 33, 0.6);
+  border-bottom: 1px solid var(--border-grid);
+  padding: 0.8rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.poi-item:last-child {
+  border-bottom: none;
+}
+
+/* Stati Caricamento, Vuoto ed Errore */
+.state-box {
+  padding: 2rem 1.25rem;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.state-error {
+  border-color: var(--accent-orange);
+  color: #ff9a76;
+}
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid var(--border-grid);
+  background: rgba(20, 34, 33, 0.92);
+  padding: 1.5rem 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* =========================================
+   BREAKPOINT TABLET (768px)
+   ========================================= */
+@media (min-width: 768px) {
+  .container {
+    padding: 0 2rem;
+  }
+
+  .nav-wrapper {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .brand-coords {
+    display: inline-block;
+    margin-left: 1rem;
+  }
+
+  .main-nav {
+    border-top: none;
+    border-left: 1px solid var(--border-grid);
+  }
+
+  .nav-link {
+    flex: none;
+    padding: 1.1rem 1.25rem;
+  }
+
+  .hero-main {
+    padding: 3rem 2.5rem;
+  }
+
+  .hero-main h1 {
+    font-size: 3.2rem;
+  }
+
+  .hero-actions {
+    flex-direction: row;
+  }
+
+  .grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .sector-card {
+    border-bottom: none;
+    border-right: 1px solid var(--border-grid);
+  }
+
+  .sector-card:last-child {
+    border-right: none;
+  }
+
+  .trails-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .controls-bar {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+
+  .control-group {
+    flex: 1;
+  }
+
+  .map-box {
+    height: 420px;
+  }
+
+  .telemetry-row {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .telemetry-item {
+    border-bottom: none;
+  }
+
+  .telemetry-item:nth-child(2) {
+    border-right: 1px solid var(--border-grid);
+  }
+
+  .footer-inner {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+/* =========================================
+   BREAKPOINT DESKTOP (1280px)
+   ========================================= */
+@media (min-width: 1100px) {
+  .hero-editorial {
+    grid-template-columns: 1.45fr 0.85fr;
+  }
+
+  .hero-main {
+    border-bottom: none;
+    border-right: 1px solid var(--border-grid);
+    padding: 3.75rem 3rem;
+  }
+
+  .hero-main h1 {
+    font-size: 3.75rem;
+  }
+
+  .hero-side {
+    padding: 2.5rem;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+  }
+
+  .trails-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .detail-layout {
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: start;
+  }
+
+  .map-box {
+    height: 450px;
+  }
+}

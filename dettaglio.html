@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scheda Tecnica — Trail Lab</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a href="#contenuto-principale" class="skip-link">Salta al contenuto principale</a>
+
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <div class="brand-bar">
+        <a href="index.html" class="brand-logo">
+          <span class="brand-square" aria-hidden="true"></span>
+          <span>Trail Lab</span>
+        </a>
+        <span class="brand-coords">45.06° N / 07.75° E</span>
+      </div>
+      <nav class="main-nav" aria-label="Navigazione principale">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="sentieri.html" class="nav-link">Sentieri</a>
+        <a href="dettaglio.html" class="nav-link" aria-current="page">Scheda</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenuto-principale" class="container">
+    <div class="page-header">
+      <h1>Scheda Tecnica Sentiero</h1>
+      <p>Dati altimetrici del tracciato e punti d'acqua potabile nel raggio di 2 km.</p>
+    </div>
+
+    <section class="glass-panel controls-bar" aria-label="Selezione sentiero">
+      <div class="control-group">
+        <label for="selettore-sentiero">Seleziona tracciato</label>
+        <select id="selettore-sentiero">
+          <option value="">Caricamento elenco...</option>
+        </select>
+      </div>
+      <a href="sentieri.html" class="btn btn-secondary">Mappa generale</a>
+    </section>
+
+    <div id="stato-dettaglio" aria-live="polite">
+      <div class="glass-panel state-box">Caricamento dati del sentiero...</div>
+    </div>
+
+    <div id="contenuto-dettaglio" class="detail-layout" hidden>
+      <article class="glass-panel detail-card">
+        <div class="trail-card-top">
+          <div>
+            <span id="det-zona" class="trail-zone">Zona</span>
+            <h2 id="det-nome">Nome del sentiero</h2>
+          </div>
+          <span id="det-difficolta" class="badge">Difficoltà</span>
+        </div>
+
+        <div class="telemetry-row">
+          <div class="telemetry-item">
+            <span>Distanza</span>
+            <strong id="det-lunghezza">-</strong>
+          </div>
+          <div class="telemetry-item">
+            <span>Dislivello</span>
+            <strong id="det-dislivello">-</strong>
+          </div>
+          <div class="telemetry-item">
+            <span>Latitudine</span>
+            <strong id="det-lat">-</strong>
+          </div>
+          <div class="telemetry-item">
+            <span>Longitudine</span>
+            <strong id="det-lng">-</strong>
+          </div>
+        </div>
+
+        <h3 style="text-transform: uppercase; font-size: 1rem;">Note tecniche sul tracciato</h3>
+        <p id="det-descrizione" class="trail-desc" style="margin-top: 0.5rem;"></p>
+
+        <h3 style="margin-top: 1.5rem; text-transform: uppercase; font-size: 1rem;">Morfologia del settore</h3>
+        <p id="det-zona-desc" class="trail-desc" style="margin-top: 0.5rem;"></p>
+      </article>
+
+      <div>
+        <section class="glass-panel map-wrapper" aria-labelledby="titolo-mappa-locale">
+          <div class="map-header">
+            <h2 id="titolo-mappa-locale" class="section-title" style="font-size: 1.05rem;">Partenza e Punti d'Acqua</h2>
+          </div>
+          <div id="map-dettaglio" class="map-box" style="height: 290px;" role="region" aria-label="Mappa locale del sentiero e delle fontanelle vicine"></div>
+        </section>
+
+        <section class="glass-panel detail-card" aria-labelledby="titolo-overpass">
+          <h2 id="titolo-overpass" class="section-title" style="font-size: 1.1rem; margin-bottom: 0.35rem;">Fontanelle Potabili (2 km)</h2>
+
+          <div id="overpass-risultati" aria-live="polite">
+            <p class="trail-desc" style="margin-top: 0.8rem;">In attesa delle coordinate del sentiero...</p>
+          </div>
+
+          <p class="api-credit" style="padding: 0.8rem 0 0; margin-top: 1rem;">
+            Fonte: Overpass API &mdash; Dati &copy;
+            <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors (licenza ODbL).
+          </p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>TRAIL LAB &mdash; COLLINA DI TORINO</p>
+      <p>Mappe e punti d'acqua &copy; OpenStreetMap contributors (ODbL)</p>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="js/config.js"></script>
+  <script src="js/dettaglio.js"></script>
+</body>
+</html>

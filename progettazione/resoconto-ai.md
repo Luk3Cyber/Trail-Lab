@@ -1,0 +1,47 @@
+# Resoconto del Lavoro con l'AI
+
+## Sessione 1 — Scelta del tema, architettura del sito e progettazione del database
+
+### Che cosa è stato chiesto
+* Analisi e Confronto delle diverse proposte progettuali e scelta dell'API esterna più coerente con il tema selezionato.
+* Definizione dell'architettura a 3 pagine, dello schema relazionale del database su Supabase (`zone` e `sentieri`), dello script SQL di creazione/popolamento e del file di documentazione `dati/SCHEMA.md`.
+
+### Che cosa è stato usato, modificato o scartato
+* **Usato:**
+  * Tema: catalogo e mappa dei sentieri MTB nella Collina di Torino.
+  * Stack e servizi: Supabase (PostgreSQL con API REST pubblica), Leaflet.js da CDN per le mappe interattive, Overpass API (OpenStreetMap) per il recupero dei punti d'acqua vicino ai percorsi.
+  * Struttura del sito: 3 pagine (`index.html`, `sentieri.html`, `dettaglio.html`) con menu di navigazione condiviso.
+  * Output generati: script SQL per creare le tabelle `zone` (3 record) e `sentieri` (8 record reali) con policy RLS in sola lettura, e documentazione completa in `dati/SCHEMA.md` corredata di diagramma Entità-Relazione in Mermaid.
+* **Modificato:**
+  * L'architettura inizialmente ipotizzata su 4 pagine è stata snellita in 3 pagine esatte, accorpando la mappa generale della collina direttamente nella pagina *Esplora Sentieri* (`sentieri.html`).
+  * Alla struttura base dei sentieri è stata affiancata una seconda tabella `zone` collegata tramite chiave esterna (`zona_id`), così da valorizzare la componente relazionale richiesta in `SCHEMA.md`.
+* **Scartato:**
+  * Proposta alternativa di un portfolio fotografico.
+  * Utilizzo di un file JSON statico nella repository come sorgente dati principale.
+  * Utilizzo di *Open-Meteo* (scartato per puntare a un'API più specifica rispetto al tema).
+
+### Come è stato verificato
+* Verifica preliminare dei requisiti tecnici dell'API esterna (assenza di API key, supporto nativo CORS per GitHub Pages e licenza ODbL citabile).
+* Esecuzione dello script SQL nell'*SQL Editor* di Supabase e controllo diretto nel *Table Editor* della corretta creazione delle tabelle, dei vincoli (`PRIMARY KEY`, `FOREIGN KEY`, `CHECK`), delle policy RLS e dell'inserimento degli 8 sentieri.
+
+### Quali problemi sono stati risolti
+* **Navigazione diretta alla pagina di dettaglio:** essendo `dettaglio.html` presente nel menu principale di tutte le pagine, è stato previsto in fase di progettazione il caricamento automatico di un sentiero predefinito (più un selettore per cambiare percorso) per evitare pagine vuote in assenza di parametri nella query string.
+
+
+## Sessione 2 — Identità visiva, moodboard e css
+
+### Che cosa è stato chiesto
+* Generazione del foglio di stile condiviso `css/style.css` con variabili CSS centralizzate, a partire dalla moddboard fornita.
+
+### Che cosa è stato usato, modificato o scartato
+* **Usato:**
+  * Palette a 5 colori definita tramite variabili `:root` in `css/style.css`: sfondo verde acqua scuro (`#162423`), superfici glass semitrasparenti (`rgba(34, 54, 52, 0.68)` con `backdrop-filter: blur(12px)`), testo principale bianco caldo (`#F2F5F3`), testo secondario salvia chiaro (`#B5C9C3`) e colore d'accento arancione (`#F26430`).
+  * Coppia tipografica da Google Fonts: `Space Grotesk` per titoli e metriche tecniche, `Plus Jakarta Sans` per testi e descrizioni.
+  * Pattern topografico a curve di livello integrato direttamente nel CSS come SVG inline leggero ripetuto sullo sfondo.
+  * Stile `:focus-visible` ad alto contrasto per la navigazione da tastiera tramite tasto Tab.
+* **Modificato:**
+  * L'abbinamento cromatico sui pulsanti arancioni (`#F26430`) è stato adattato utilizzando testo scuro (`#162423`) anziché bianco puro per garantire un rapporto di contrasto superiore alla soglia minima WCAG AA.
+  * La tonalità di verde petrolio delle ispirazioni è stata leggermente scurita per assicurare piena leggibilità dei testi al di sotto dei pannelli semitrasparenti.
+* **Scartato:**
+  * Immagini raster esterne per lo sfondo topografico (sostituite da un pattern SVG inline nel CSS per ridurre il peso della pagina ed evitare dipendenze da asset esterni).
+
