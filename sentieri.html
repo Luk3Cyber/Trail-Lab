@@ -4,59 +4,92 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Esplora Sentieri — Trail Lab</title>
+  <link rel="icon" type="image/png" href="img/logo.png">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <a href="#contenuto-principale" class="skip-link">Salta al contenuto principale</a>
+  <a href="#contenuto-principale" class="skip-link" data-i18n="skip_link">Salta al contenuto principale</a>
 
   <header class="site-header">
     <div class="container nav-wrapper">
       <div class="brand-bar">
         <a href="index.html" class="brand-logo">
-          <span class="brand-square" aria-hidden="true"></span>
+          <img src="img/logo.png" alt="" class="brand-logo-img">
           <span>Trail Lab</span>
         </a>
-        <span class="brand-coords">45.06° N / 07.75° E</span>
+
+        <div class="header-switches switches-mobile">
+          <button type="button" class="switch-btn js-lang-toggle" aria-label="Cambia lingua / Switch language">
+            <span class="switch-option is-active" data-lang-opt="it">IT</span>
+            <span class="switch-option" data-lang-opt="en">EN</span>
+          </button>
+          <button type="button" class="switch-btn js-theme-toggle" aria-label="Cambia tema chiaro o scuro">
+            <span class="switch-option is-active" data-theme-opt="dark" title="Tema Scuro">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+            </span>
+            <span class="switch-option" data-theme-opt="light" title="Tema Chiaro">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+            </span>
+          </button>
+        </div>
       </div>
-      <nav class="main-nav" aria-label="Navigazione principale">
-        <a href="index.html" class="nav-link">Home</a>
-        <a href="sentieri.html" class="nav-link" aria-current="page">Sentieri</a>
-        <a href="dettaglio.html" class="nav-link">Scheda</a>
-      </nav>
+
+      <div class="nav-controls-row">
+        <nav class="main-nav" aria-label="Navigazione principale">
+          <a href="index.html" class="nav-link" data-i18n="nav_home">Home</a>
+          <a href="sentieri.html" class="nav-link" aria-current="page" data-i18n="nav_sentieri">Sentieri</a>
+          <a href="dettaglio.html" class="nav-link" data-i18n="nav_scheda">Dettagli</a>
+        </nav>
+
+        <div class="header-switches switches-desktop">
+          <button type="button" class="switch-btn js-lang-toggle" aria-label="Cambia lingua / Switch language">
+            <span class="switch-option is-active" data-lang-opt="it">IT</span>
+            <span class="switch-option" data-lang-opt="en">EN</span>
+          </button>
+          <button type="button" class="switch-btn js-theme-toggle" aria-label="Cambia tema chiaro o scuro">
+            <span class="switch-option is-active" data-theme-opt="dark" title="Tema Scuro">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+            </span>
+            <span class="switch-option" data-theme-opt="light" title="Tema Chiaro">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+            </span>
+          </button>
+        </div>
+      </div>
     </div>
   </header>
 
   <main id="contenuto-principale" class="container">
     <div class="page-header">
-      <h1>Esplora i Sentieri</h1>
-      <p>Filtra gli itinerari per settore o difficoltà tecnica e individua i punti di partenza.</p>
+      <h1 data-i18n="sentieri_title">Esplora i Sentieri</h1>
+      <p data-i18n="sentieri_sub">Filtra gli itinerari per settore o difficoltà tecnica e individua i punti di partenza.</p>
     </div>
 
     <section class="glass-panel controls-bar" aria-label="Filtri di ricerca sentieri">
       <div class="control-group">
-        <label for="filtro-zona">Settore collinare</label>
+        <label for="filtro-zona" data-i18n="lbl_zona">Settore collinare</label>
         <select id="filtro-zona">
-          <option value="tutte">Tutte le zone</option>
+          <option value="tutte" data-i18n="opt_tutte_zone">Tutte le zone</option>
         </select>
       </div>
 
       <div class="control-group">
-        <label for="filtro-difficolta">Difficoltà tecnica</label>
+        <label for="filtro-difficolta" data-i18n="lbl_diff">Difficoltà tecnica</label>
         <select id="filtro-difficolta">
-          <option value="tutte">Tutte le difficoltà</option>
-          <option value="Facile">Facile</option>
-          <option value="Medio">Medio</option>
-          <option value="Difficile">Difficile</option>
+          <option value="tutte" data-i18n="opt_tutte_diff">Tutte le difficoltà</option>
+          <option value="Facile" data-i18n="opt_facile">Facile</option>
+          <option value="Medio" data-i18n="opt_medio">Medio</option>
+          <option value="Difficile" data-i18n="opt_difficile">Difficile</option>
         </select>
       </div>
 
-      <button type="button" id="btn-reset-filtri" class="btn btn-secondary">Azzera filtri</button>
+      <button type="button" id="btn-reset-filtri" class="btn btn-secondary" data-i18n="btn_reset">Azzera filtri</button>
     </section>
 
     <section class="glass-panel map-wrapper" aria-labelledby="titolo-mappa-generale">
       <div class="map-header">
-        <h2 id="titolo-mappa-generale" class="section-title" style="font-size: 1.05rem;">Mappa Punti di Partenza</h2>
+        <h2 id="titolo-mappa-generale" class="section-title" style="font-size: 1.05rem;" data-i18n="mappa_gen_title">Mappa Punti di Partenza</h2>
       </div>
       <div id="map-generale" class="map-box" role="region" aria-label="Mappa interattiva dei sentieri sulla Collina di Torino"></div>
       <p class="api-credit">
@@ -66,23 +99,33 @@
 
     <section class="section-block" aria-labelledby="titolo-elenco">
       <div class="section-head">
-        <h2 id="titolo-elenco" class="section-title">Elenco Itinerari</h2>
-        <span class="tech-tag"><span id="conteggio-sentieri">0</span> TRACCIATI</span>
+        <h2 id="titolo-elenco" class="section-title" data-i18n="elenco_title">Elenco Itinerari</h2>
+        <span class="tech-tag"><span id="conteggio-sentieri">0</span> <span data-i18n="tracciati_unit">TRACCIATI</span></span>
       </div>
       <div id="lista-sentieri" class="trails-grid" aria-live="polite">
-        <div class="glass-panel state-box">Caricamento sentieri...</div>
+        <div class="glass-panel state-box" data-i18n="loading_sentieri">Caricamento sentieri...</div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>TRAIL LAB &mdash; COLLINA DI TORINO</p>
-      <p>Mappe e punti d'acqua &copy; OpenStreetMap contributors (ODbL)</p>
+      <div class="footer-left">
+        <p data-i18n="footer_left">TRAIL LAB &mdash; COLLINA DI TORINO</p>
+        <a href="https://www.instagram.com/luca_erle/" target="_blank" rel="noopener" class="social-btn" aria-label="Instagram">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20"></rect>
+            <circle cx="12" cy="12" r="4"></circle>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        </a>
+      </div>
+      <p data-i18n="footer_right">Mappe e punti d'acqua &copy; OpenStreetMap contributors (ODbL)</p>
     </div>
   </footer>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="js/ui.js"></script>
   <script src="js/config.js"></script>
   <script src="js/sentieri.js"></script>
 </body>

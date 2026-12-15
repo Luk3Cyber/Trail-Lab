@@ -45,3 +45,29 @@
 * **Scartato:**
   * Immagini raster esterne per lo sfondo topografico (sostituite da un pattern SVG inline nel CSS per ridurre il peso della pagina ed evitare dipendenze da asset esterni).
 
+
+## Sessione 3 — Struttura HTML, restyling tecnico e interazioni UI
+
+### Che cosa è stato chiesto
+* Creazione delle tre pagine HTML del sito (`index.html`, `sentieri.html`, `dettaglio.html`) e completamento del layout responsive (375, 768 e 1280 px).
+* Revisione stilistica per superare l'impostazione iniziale troppo standard.
+* Aggiunta di funzionalità extra: switch tema Chiaro/Scuro, switch lingua IT/EN, logo personale in navbar e favicon, foto dei settori in bianco e nero con passaggio al colore e zoom in hover, cursore rotondo decorativo e link Instagram monocromatico nel footer.
+
+### Che cosa è stato usato, modificato o scartato
+* **Usato:**
+  * Pagine `index.html`, `sentieri.html`, `dettaglio.html` con struttura semantica, skip-link, `aria-current="page"`, gerarchia `h1-h3` e predisposizione per Leaflet.js (CDN).
+  * `js/ui.js` per gestire il cambio tema (`localStorage` + attributo `data-theme="light"`), il dizionario bilingue IT/EN (`data-i18n` e aggiornamento dinamico di `lang`) e il cursore circolare decorativo.
+* **Modificato:**
+  * Sostituiti tutti i bordi arrotondati con angoli netti a `0px` e introdotto il font monospace `JetBrains Mono` per metriche e controlli.
+* **Scartato:**
+  * Il primo layout con bordi arrotondati.
+
+### Come è stato verificato
+* Test diretto nel browser delle tre pagine sulle risoluzioni 375, 768 e 1280 px, verificando l'assenza di scorrimento orizzontale e l'allineamento delle griglie.
+* Verifica manuale degli switch tema chiaro/scuro, della traduzione IT/EN su tutti gli elementi statici e della navigazione da tastiera tramite tasto Tab.
+
+### Quali problemi sono stati risolti
+* **Aspetto grafico generico:** risolto passando a una griglia editoriale squadrata ispirata alla cartografia tecnica.
+* **Allineamento e dettagli UI:** corretti il disallineamento verticale della terza scheda settore in Home.
+
+

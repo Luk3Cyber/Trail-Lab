@@ -3,93 +3,147 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Trail Lab - Sentieri MTB Collina di Torino</title>
+  <title>Trail Lab — Sentieri MTB Collina di Torino</title>
+  <link rel="icon" type="image/png" href="img/logo.png">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <a href="#contenuto-principale" class="skip-link">Salta al contenuto principale</a>
+  <a href="#contenuto-principale" class="skip-link" data-i18n="skip_link">Salta al contenuto principale</a>
 
   <header class="site-header">
     <div class="container nav-wrapper">
       <div class="brand-bar">
         <a href="index.html" class="brand-logo">
-          <span class="brand-square" aria-hidden="true"></span>
+          <img src="img/logo.png" alt="" class="brand-logo-img">
           <span>Trail Lab</span>
         </a>
-        <span class="brand-coords">45.06° N / 07.75° E</span>
+
+        <!-- Switch Mobile -->
+        <div class="header-switches switches-mobile">
+          <button type="button" class="switch-btn js-lang-toggle" aria-label="Cambia lingua / Switch language">
+            <span class="switch-option is-active" data-lang-opt="it">IT</span>
+            <span class="switch-option" data-lang-opt="en">EN</span>
+          </button>
+          <button type="button" class="switch-btn js-theme-toggle" aria-label="Cambia tema chiaro o scuro">
+            <span class="switch-option is-active" data-theme-opt="dark" title="Tema Scuro">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+            </span>
+            <span class="switch-option" data-theme-opt="light" title="Tema Chiaro">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+            </span>
+          </button>
+        </div>
       </div>
-      <nav class="main-nav" aria-label="Navigazione principale">
-        <a href="index.html" class="nav-link" aria-current="page">Home</a>
-        <a href="sentieri.html" class="nav-link">Sentieri</a>
-        <a href="dettaglio.html" class="nav-link">Scheda</a>
-      </nav>
+
+      <div class="nav-controls-row">
+        <nav class="main-nav" aria-label="Navigazione principale">
+          <a href="index.html" class="nav-link" aria-current="page" data-i18n="nav_home">Home</a>
+          <a href="sentieri.html" class="nav-link" data-i18n="nav_sentieri">Sentieri</a>
+          <a href="dettaglio.html" class="nav-link" data-i18n="nav_scheda">Dettagli</a>
+        </nav>
+
+        <!-- Switch Desktop -->
+        <div class="header-switches switches-desktop">
+          <button type="button" class="switch-btn js-lang-toggle" aria-label="Cambia lingua / Switch language">
+            <span class="switch-option is-active" data-lang-opt="it">IT</span>
+            <span class="switch-option" data-lang-opt="en">EN</span>
+          </button>
+          <button type="button" class="switch-btn js-theme-toggle" aria-label="Cambia tema chiaro o scuro">
+            <span class="switch-option is-active" data-theme-opt="dark" title="Tema Scuro">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+            </span>
+            <span class="switch-option" data-theme-opt="light" title="Tema Chiaro">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+            </span>
+          </button>
+        </div>
+      </div>
     </div>
   </header>
 
   <main id="contenuto-principale" class="container">
     <section class="hero-editorial glass-panel">
       <div class="hero-main">
-        <span class="hero-eyebrow">COLLINA DI TORINO // PIEMONTE</span>
-        <h1>Tracciati MTB sui crinali di Torino.</h1>
-        <p>
+        <span class="hero-eyebrow" data-i18n="hero_eyebrow">COLLINA DI TORINO // PIEMONTE</span>
+        <h1 data-i18n="hero_title">Tracciati MTB sui crinali sopra Torino.</h1>
+        <p data-i18n="hero_desc">
           Rilievi sul campo, dislivelli e punti di rifornimento idrico tra Superga,
           il Parco della Maddalena e l'Eremo di Camaldoli.
         </p>
       </div>
       <aside class="hero-side">
         <ul class="hero-specs">
-          <li><span>AREA</span><strong>COLLINA TORINESE</strong></li>
-          <li><span>SETTORI</span><strong>03 MACRO-AREE</strong></li>
-          <li><span>PERCORSI</span><strong>08 TRACCIATI</strong></li>
-          <li><span>DISLIVELLI</span><strong>190M &mdash; 420M</strong></li>
+          <li><span data-i18n="spec_area">AREA</span><strong data-i18n="spec_area_val">COLLINA TORINESE</strong></li>
+          <li><span data-i18n="spec_settori">SETTORI</span><strong data-i18n="spec_settori_val">03 MACRO-AREE</strong></li>
+          <li><span data-i18n="spec_percorsi">PERCORSI</span><strong data-i18n="spec_percorsi_val">08 TRACCIATI</strong></li>
+          <li><span data-i18n="spec_dislivelli">DISLIVELLI</span><strong>190M &mdash; 420M</strong></li>
         </ul>
         <div class="hero-actions">
-          <a href="sentieri.html" class="btn btn-primary">Esplora Mappa e Sentieri</a>
-          <a href="dettaglio.html" class="btn btn-secondary">Apri Schede Tecniche</a>
+          <a href="sentieri.html" class="btn btn-primary" data-i18n="btn_esplora">Esplora Mappa e Sentieri</a>
+          <a href="dettaglio.html" class="btn btn-secondary" data-i18n="btn_schede">Apri Schede Tecniche</a>
         </div>
       </aside>
     </section>
 
     <section class="section-block" aria-labelledby="titolo-aree">
       <div class="section-head">
-        <h2 id="titolo-aree" class="section-title">Settori della Collina</h2>
+        <h2 id="titolo-aree" class="section-title" data-i18n="sec_settori">Settori della Collina</h2>
       </div>
       <div id="lista-zone" class="grid-3 glass-panel">
         <article class="sector-card">
-          <span class="sector-num">01</span>
-          <h3>Collina di Superga</h3>
-          <p>Versante nord-orientale: boschi fitti, crinali panoramici verso le Alpi e discese tecniche su radici.</p>
+          <img src="img/settore-superga.jpg" alt="Sentiero nel bosco sul versante della Collina di Superga" class="sector-img">
+          <div class="sector-body">
+            <span class="sector-num">01</span>
+            <h3 data-i18n="z1_title">Collina di Superga</h3>
+            <p data-i18n="z1_desc">Versante nord-orientale: boschi fitti, crinali panoramici verso le Alpi e discese tecniche su radici.</p>
+          </div>
         </article>
         <article class="sector-card">
-          <span class="sector-num">02</span>
-          <h3>Parco della Maddalena</h3>
-          <p>Singletrack scorrevoli tra Torino e Pecetto, salite regolari e fondi misti.</p>
+          <img src="img/settore-maddalena.jpg" alt="Singletrack immerso nella vegetazione del Parco della Maddalena" class="sector-img">
+          <div class="sector-body">
+            <span class="sector-num">02</span>
+            <h3 data-i18n="z2_title">Parco della Maddalena</h3>
+            <p data-i18n="z2_desc">Singletrack scorrevoli tra Torino e Pecetto, salite regolari e fondi misti.</p>
+          </div>
         </article>
         <article class="sector-card">
-          <span class="sector-num">03</span>
-          <h3>Eremo e Pino Torinese</h3>
-          <p>Castagneti, collegamenti verso la Strada Panoramica e giri ad anello impegnativi.</p>
+          <img src="img/settore-eremo.jpg" alt="Crinale boschivo tra l'Eremo di Camaldoli e Pino Torinese" class="sector-img">
+          <div class="sector-body">
+            <span class="sector-num">03</span>
+            <h3 data-i18n="z3_title">Eremo e Pino Torinese</h3>
+            <p data-i18n="z3_desc">Castagneti, collegamenti verso la Strada Panoramica e giri ad anello impegnativi.</p>
+          </div>
         </article>
       </div>
     </section>
 
     <section class="section-block" aria-labelledby="titolo-evidenza">
       <div class="section-head">
-        <h2 id="titolo-evidenza" class="section-title">Sentieri in evidenza</h2>
+        <h2 id="titolo-evidenza" class="section-title" data-i18n="sec_evidenza">Sentieri in evidenza</h2>
       </div>
       <div id="sentieri-evidenza" class="trails-grid" aria-live="polite">
-        <div class="glass-panel state-box">Caricamento sentieri in evidenza...</div>
+        <div class="glass-panel state-box" data-i18n="loading_evidenza">Caricamento sentieri in evidenza...</div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>TRAIL LAB &mdash; COLLINA DI TORINO</p>
-      <p>Mappe e punti d'acqua &copy; OpenStreetMap contributors (ODbL)</p>
+      <div class="footer-left">
+        <p data-i18n="footer_left">TRAIL LAB &mdash; COLLINA DI TORINO</p>
+        <a href="https://www.instagram.com/luca_erle/" target="_blank" rel="noopener" class="social-btn" aria-label="Instagram">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20"></rect>
+            <circle cx="12" cy="12" r="4"></circle>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        </a>
+      </div>
+      <p data-i18n="footer_right">Mappe e punti d'acqua &copy; OpenStreetMap contributors (ODbL)</p>
     </div>
   </footer>
 
+  <script src="js/ui.js"></script>
   <script src="js/config.js"></script>
   <script src="js/home.js"></script>
 </body>

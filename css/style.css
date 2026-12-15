@@ -2,10 +2,13 @@
 @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap');
 
 :root {
-  /* Palette Colori */
+  /* Palette Colori — TEMA SCURO (Default) */
   --bg-primary: #142221;
+  --bg-header: rgba(20, 34, 33, 0.88);
+  --bg-side: rgba(20, 34, 33, 0.55);
   --bg-glass: rgba(26, 44, 42, 0.42);
   --bg-glass-hover: rgba(36, 60, 57, 0.62);
+  --glass-sheen: rgba(164, 198, 190, 0.08);
   --border-grid: rgba(164, 198, 190, 0.30);
   --border-strong: rgba(164, 198, 190, 0.52);
 
@@ -16,7 +19,7 @@
   --accent-orange-hover: #ff7644;
   --text-on-accent: #142221;
 
-  /* Badge Difficoltà */
+  /* Badge Difficoltà (Tema Scuro) */
   --badge-facile-bg: rgba(74, 222, 128, 0.16);
   --badge-facile-text: #86efac;
   --badge-medio-bg: rgba(251, 191, 36, 0.16);
@@ -34,6 +37,33 @@
   --shadow-technical: 0 12px 32px rgba(0, 0, 0, 0.32);
 }
 
+/* =========================================
+   TEMA CHIARO (Inversione Palette)
+   ========================================= */
+[data-theme="light"] {
+  --bg-primary: #F2F5F3;
+  --bg-header: rgba(242, 245, 243, 0.88);
+  --bg-side: rgba(226, 234, 231, 0.65);
+  --bg-glass: rgba(255, 255, 255, 0.56);
+  --bg-glass-hover: rgba(255, 255, 255, 0.82);
+  --glass-sheen: rgba(20, 34, 33, 0.03);
+  --border-grid: rgba(20, 34, 33, 0.22);
+  --border-strong: rgba(20, 34, 33, 0.45);
+
+  --text-primary: #142221;
+  --text-secondary: #354F4C;
+
+  /* Badge Difficoltà ad alto contrasto su sfondo chiaro */
+  --badge-facile-bg: rgba(22, 101, 52, 0.12);
+  --badge-facile-text: #166534;
+  --badge-medio-bg: rgba(146, 64, 14, 0.12);
+  --badge-medio-text: #92400e;
+  --badge-difficile-bg: rgba(180, 52, 16, 0.14);
+  --badge-difficile-text: #9a3412;
+
+  --shadow-technical: 0 12px 32px rgba(20, 34, 33, 0.08);
+}
+
 /* Reset */
 *, *::before, *::after {
   box-sizing: border-box;
@@ -45,7 +75,7 @@ html {
   scroll-behavior: smooth;
 }
 
-/* Sfondo con Curve di Livello Concentriche, NON ripetute e FISSE allo scroll */
+/* Sfondo con Curve di Livello Fisse */
 body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
@@ -55,10 +85,12 @@ body {
   display: flex;
   flex-direction: column;
   overflow-x: hidden;
-  background-image: url('../img/curva-livello.svg');  background-repeat: no-repeat;
+  background-image: url('../img/curva-livello.svg');
+  background-repeat: no-repeat;
   background-size: cover;
   background-position: center center;
   background-attachment: fixed;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 h1, h2, h3 {
@@ -110,7 +142,7 @@ main {
 
 /* Superficie Glass Squadrata */
 .glass-panel {
-  background: linear-gradient(135deg, rgba(164, 198, 190, 0.08) 0%, var(--bg-glass) 100%);
+  background: linear-gradient(135deg, var(--glass-sheen) 0%, var(--bg-glass) 100%);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border: 1px solid var(--border-grid);
@@ -132,7 +164,7 @@ main {
   position: sticky;
   top: 0;
   z-index: 500;
-  background: rgba(20, 34, 33, 0.88);
+  background: var(--bg-header);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--border-grid);
@@ -148,7 +180,7 @@ main {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0.9rem 0;
+  padding: 0.85rem 0;
 }
 
 .brand-logo {
@@ -169,11 +201,9 @@ main {
   display: inline-block;
 }
 
-.brand-coords {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--text-secondary);
-  display: none;
+.nav-controls-row {
+  display: flex;
+  flex-direction: column;
 }
 
 .main-nav {
@@ -200,13 +230,62 @@ main {
 
 .nav-link:hover {
   color: var(--text-primary);
-  background: rgba(164, 198, 190, 0.12);
+  background: rgba(164, 198, 190, 0.14);
 }
 
 .nav-link[aria-current="page"] {
   background-color: var(--accent-orange);
   color: var(--text-on-accent);
   font-weight: 600;
+}
+
+/* Switch Lingua & Tema nell'Header */
+.header-switches {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.switch-btn {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  border-radius: var(--radius-none);
+  height: 32px;
+}
+
+.switch-btn:hover {
+  border-color: var(--text-primary);
+}
+
+.switch-option {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 0 0.5rem;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.switch-option.is-active {
+  background-color: var(--accent-orange);
+  color: var(--text-on-accent);
+}
+
+/* Su desktop gli switch stanno a destra del menu */
+.switches-desktop {
+  display: none;
+}
+
+.switches-mobile {
+  display: flex;
 }
 
 /* Bottoni Squadrati */
@@ -238,13 +317,13 @@ main {
 }
 
 .btn-secondary {
-  background: rgba(20, 34, 33, 0.6);
+  background: var(--bg-side);
   color: var(--text-primary);
   border-color: var(--border-strong);
 }
 
 .btn-secondary:hover {
-  background: rgba(164, 198, 190, 0.18);
+  background: rgba(164, 198, 190, 0.22);
   border-color: var(--text-primary);
 }
 
@@ -289,7 +368,7 @@ main {
   flex-direction: column;
   justify-content: space-between;
   gap: 1.5rem;
-  background: rgba(20, 34, 33, 0.55);
+  background: var(--bg-side);
 }
 
 .hero-specs {
@@ -504,7 +583,7 @@ main {
 }
 
 select {
-  background-color: #142221;
+  background-color: var(--bg-primary);
   color: var(--text-primary);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-none);
@@ -561,7 +640,7 @@ select {
 }
 
 .telemetry-item {
-  background: rgba(20, 34, 33, 0.65);
+  background: var(--bg-side);
   padding: 0.9rem;
   border-bottom: 1px solid var(--border-grid);
   border-right: 1px solid var(--border-grid);
@@ -598,7 +677,7 @@ select {
 }
 
 .poi-item {
-  background: rgba(20, 34, 33, 0.6);
+  background: var(--bg-side);
   border-bottom: 1px solid var(--border-grid);
   padding: 0.8rem 1rem;
   display: flex;
@@ -623,13 +702,13 @@ select {
 
 .state-error {
   border-color: var(--accent-orange);
-  color: #ff9a76;
+  color: var(--badge-difficile-text);
 }
 
-/* Footer */
+/* Footer & Social Monocromatico */
 .site-footer {
   border-top: 1px solid var(--border-grid);
-  background: rgba(20, 34, 33, 0.92);
+  background: var(--bg-header);
   padding: 1.5rem 0;
   font-family: var(--font-mono);
   font-size: 0.75rem;
@@ -639,7 +718,34 @@ select {
 .footer-inner {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+
+.footer-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.social-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  background: transparent;
+  border-radius: var(--radius-none);
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.social-btn:hover {
+  background-color: var(--accent-orange);
+  color: var(--text-on-accent);
+  border-color: var(--accent-orange);
 }
 
 /* =========================================
@@ -656,9 +762,18 @@ select {
     align-items: center;
   }
 
-  .brand-coords {
-    display: inline-block;
-    margin-left: 1rem;
+  .nav-controls-row {
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .switches-mobile {
+    display: none;
+  }
+
+  .switches-desktop {
+    display: flex;
   }
 
   .main-nav {
@@ -668,7 +783,7 @@ select {
 
   .nav-link {
     flex: none;
-    padding: 1.1rem 1.25rem;
+    padding: 1.1rem 1.15rem;
   }
 
   .hero-main {
@@ -728,6 +843,7 @@ select {
   .footer-inner {
     flex-direction: row;
     justify-content: space-between;
+    align-items: center;
   }
 }
 
@@ -768,5 +884,129 @@ select {
 
   .map-box {
     height: 450px;
+  }
+}
+
+/* Switch identici: due quadratini 32x32px ciascuno */
+.switch-option {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 100%;
+  padding: 0;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+/* Immagini nei Settori della Collina (Home) */
+.sector-card {
+  padding: 0;
+  border-bottom: 1px solid var(--border-grid);
+  display: flex;
+  flex-direction: column;
+}
+
+.sector-img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  display: block;
+  background-color: var(--bg-side);
+  border-bottom: 1px solid var(--border-grid);
+}
+
+.sector-body {
+  padding: 1.5rem;
+}
+
+/* Footer con social a sinistra accanto al titolo */
+.footer-left {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+/* Logo nella navbar */
+.brand-logo-img {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  display: block;
+}
+
+/* Allineamento perfetto 3 colonne Settori + Hover B/N -> Colore e Zoom */
+.grid-3 {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: stretch;
+  border: 1px solid var(--border-grid);
+}
+
+@media (min-width: 768px) {
+  .grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.sector-card {
+  padding: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-glass);
+  border-bottom: 1px solid var(--border-grid);
+  transition: transform 0.28s ease, background-color 0.28s ease, box-shadow 0.28s ease;
+  position: relative;
+  z-index: 1;
+}
+
+.sector-card:hover {
+  transform: scale(1.025);
+  background-color: var(--bg-glass-hover);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+  z-index: 5;
+}
+
+.sector-img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  display: block;
+  background-color: var(--bg-side);
+  border-bottom: 1px solid var(--border-grid);
+  filter: grayscale(100%);
+  transition: filter 0.35s ease;
+}
+
+.sector-card:hover .sector-img {
+  filter: grayscale(0%);
+}
+
+.sector-body {
+  padding: 1.5rem;
+  flex: 1;
+}
+
+/* Cursore rotondo decorativo */
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 26px;
+  height: 26px;
+  border: 2px solid var(--accent-orange);
+  border-radius: 50%;
+  background-color: rgba(242, 100, 48, 0.12);
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  transition: transform 0.12s ease-out, opacity 0.15s ease;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce), (pointer: coarse) {
+  .custom-cursor {
+    display: none !important;
   }
 }
