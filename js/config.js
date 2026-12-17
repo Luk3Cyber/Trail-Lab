@@ -19,37 +19,65 @@ const ZONE_EN = {
 };
 
 const SENTIERI_EN = {
-  "Sentiero 29 - Discesa del Parco": {
-    nome: "Trail 29 - Park Descent",
-    descrizione: "Classic enduro trail descending from the Basilica of Superga toward Sassi. Features tight switchbacks, natural root drops and steep sections requiring solid bike control."
+  "Salita Sassi - Superga (Sentiero della Dentiera)": {
+    nome: "Sassi - Superga Climb (Rack Tramway Trail)",
+    descrizione: "Classic climb from Piazza Gustavo Modena (Sassi) up to the Basilica of Superga through the woods alongside the historic rack tramway. Packed dirt alternating with cobblestone stretches and steep pitches, popular with both hikers and MTB riders."
   },
-  "Anello di Pian del Lot": {
-    nome: "Pian del Lot Loop",
-    descrizione: "Loop route on wide dirt roads and smooth forest floor, ideal for beginners or training rides without exposed sections."
+  "Anello del Parco di Superga e Tetti Civera": {
+    nome: "Superga Park & Tetti Civera Loop",
+    descrizione: "Circular route inside the Superga Hill Natural Park starting from the Basilica square. Alternates panoramic gravel roads facing the Alps with woodland stretches of beech and chestnut trees passing near Tetti Civera."
   },
-  "Cresta di Reaglie - Pian Gambino": {
-    nome: "Reaglie Ridge - Pian Gambino",
-    descrizione: "Steady climb in the woods followed by a flowy singletrack with short punches and compact surface, fun in every season."
+  "Discesa Superga - Baldissero Torinese": {
+    nome: "Superga - Baldissero Torinese Descent",
+    descrizione: "Technical enduro-style trail dropping from the eastern slope of Superga toward Baldissero Torinese. Natural dirt surface, exposed roots and off-camber turns, preceded by short rolling climbs in the woods."
   },
-  "Singletrack del Faro della Vittoria": {
-    nome: "Faro della Vittoria Singletrack",
-    descrizione: "Starting near Colle della Maddalena overlooking the city. Alternates fast woodland stretches with short loose gravel sections."
+  "Traversata Superga - San Mauro Torinese": {
+    nome: "Superga - San Mauro Torinese Traverse",
+    descrizione: "Northern link of the Superga Park descending toward San Mauro and the Rivodora area. Flowy woodland track with occasional loose sections and wide views over the Turin plain."
   },
-  "Val Pattonera Trail": {
-    nome: "Val Pattonera Trail",
-    descrizione: "Technical and demanding descent in the Val Pattonera valley, characterized by off-camber turns, water ruts and tight passages between trees."
+  "Anello Mongreno - Reaglie": {
+    nome: "Mongreno - Reaglie Loop",
+    descrizione: "Hill loop between the Mongreno and Reaglie hamlets, well suited for training rides or MTB beginners. Runs mostly on wide country lanes and gravel tracks with steady gradients and no exposed sections."
   },
-  "Traversata Maddalena - San Vito": {
-    nome: "Maddalena - San Vito Traverse",
-    descrizione: "Panoramic itinerary on forest tracks and wide trails connecting the park to the San Vito slope, with gentle gradients throughout."
+  "Anello della Rimembranza e Faro della Vittoria": {
+    nome: "Rimembranza Park & Faro della Vittoria Loop",
+    descrizione: "Easy panoramic loop around Colle della Maddalena (715 m) and Parco della Rimembranza, starting near the Faro della Vittoria monument. Wide gravel paths and gentle rollers suitable for all skill levels."
   },
-  "Sentiero dell'Eremo - Valle Ceppi": {
-    nome: "Eremo Trail - Valle Ceppi",
-    descrizione: "Varied route winding around the Eremo di Camaldoli down toward Valle Ceppi, with natural terrain covered in leaves and loose stones."
+  "Pian del Lot - Parco del Nobile": {
+    nome: "Pian del Lot - Parco del Nobile",
+    descrizione: "Classic Turin hills singletrack linking the wooded Pian del Lot area with Parco del Nobile. Alternates flowy packed-dirt segments with short root sections and natural turns through chestnut woods."
   },
-  "Anello della Panoramica e Monte Capra": {
-    nome: "Panoramica & Monte Capra Loop",
-    descrizione: "Complete and demanding loop both physically and technically, featuring steep climbs and a fast descent rich in natural berms."
+  "Salita Parco Europa - Colle della Maddalena": {
+    nome: "Parco Europa - Colle della Maddalena Climb",
+    descrizione: "Panoramic ascent from Cavoretto and Parco Europa up to the summit of Colle della Maddalena. Mixed gravel and woodland surface, opening out toward downtown Turin and the Alps near the top."
+  },
+  "Discesa Val Pattonera": {
+    nome: "Val Pattonera Descent",
+    descrizione: "Technical line on the south-western side of Maddalena dropping into the Val Pattonera gully toward Moncalieri. Water ruts, tight switchbacks, loose stones and steep sections demand solid bike control."
+  },
+  "Anello Revigliasco - Pecetto - Maddalena": {
+    nome: "Revigliasco - Pecetto - Maddalena Loop",
+    descrizione: "Smooth hill ride linking the village of Revigliasco to the cherry orchards of Pecetto Torinese while climbing gently along the southern slopes of Maddalena. Mostly farm tracks and easy gravel with short paved links."
+  },
+  "Crinale GTC: Maddalena - Eremo dei Camaldolesi": {
+    nome: "GTC Ridge: Maddalena - Eremo dei Camaldolesi",
+    descrizione: "Stage of the Grande Traversata della Collina (GTC) following the watershed between Colle della Maddalena and Eremo dei Camaldolesi. Wide undulating forest trail ideal as a scenic link without exposed drops."
+  },
+  "Sentiero Eremo - Valle Ceppi": {
+    nome: "Eremo - Valle Ceppi Trail",
+    descrizione: "Varied route descending from the woods around Eremo dei Camaldolesi (615 m) into the Valle Ceppi hollow. Alternates leaf-covered cart tracks with rocky singletrack and frequent gradient changes."
+  },
+  "Anello Pino Torinese e Osservatorio Astrofisico": {
+    nome: "Pino Torinese & Astrophysical Observatory Loop",
+    descrizione: "Accessible loop around Pino Torinese and the Astrophysical Observatory (INAF) hill. Compact gravel roads and quiet green lanes with wide views toward the western Alps."
+  },
+  "Crinale GTC: Pino Torinese - Superga": {
+    nome: "GTC Ridge: Pino Torinese - Superga",
+    descrizione: "Demanding ridge segment between Pino Torinese and the Basilica of Superga, partly paralleling Strada Panoramica dei Colli with woodland dirt detours. Requires stamina for continuous rollers and technique on roots."
+  },
+  "Anello Reaglie - Eremo - Pino Torinese": {
+    nome: "Reaglie - Eremo - Pino Torinese Loop",
+    descrizione: "Full loop climbing from Reaglie up to Eremo dei Camaldolesi, continuing toward Pino Torinese and closing along wooded ridges. Significant elevation gain mixing steep ramps, fast sections and technical dirt and stone passages."
   }
 };
 
