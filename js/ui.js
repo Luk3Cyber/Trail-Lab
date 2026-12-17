@@ -28,8 +28,6 @@ const I18N = {
     loading_evidenza: "Caricamento sentieri in evidenza...",
     footer_left: "TRAIL LAB — COLLINA DI TORINO",
     footer_right: "Mappe © OpenStreetMap contributors (ODbL) • POI © Wikipedia (CC BY-SA 4.0)",
-    loading_elenco: "Seleziona un tracciato...",
-    loading_dettaglio: "Seleziona un tracciato dal menu in alto per visualizzarne dettagli, mappa e punti di interesse.",
     // Pagina Sentieri
     sentieri_title: "Esplora i Sentieri",
     sentieri_sub: "Filtra gli itinerari per settore o difficoltà tecnica e individua i punti di partenza.",
@@ -50,7 +48,7 @@ const I18N = {
     det_page_sub: "Dati altimetrici del tracciato e punti di interesse nel raggio di 3 km.",
     lbl_seleziona: "Seleziona tracciato",
     btn_mappa_gen: "Mappa generale",
-    loading_elenco: "Caricamento elenco...",
+    loading_elenco: "Seleziona un tracciato...",
     loading_dettaglio: "Seleziona un tracciato dal menu in alto per visualizzarne dettagli, mappa e punti di interesse.",
     met_distanza: "Distanza",
     met_dislivello: "Dislivello",
@@ -131,17 +129,26 @@ window.TrailUI = {
   getTheme() {
     return localStorage.getItem("traillab_theme") || "dark";
   },
-  applyTheme(theme) {
+  applyTheme(theme, disableTransitions = false) {
+    const root = document.documentElement;
+    if (disableTransitions) root.classList.add("theme-switching");
+
     if (theme === "light") {
-      document.documentElement.setAttribute("data-theme", "light");
+      root.setAttribute("data-theme", "light");
     } else {
-      document.documentElement.removeAttribute("data-theme");
+      root.removeAttribute("data-theme");
     }
     localStorage.setItem("traillab_theme", theme);
 
     document.querySelectorAll("[data-theme-opt]").forEach((el) => {
       el.classList.toggle("is-active", el.dataset.themeOpt === theme);
     });
+
+    if (disableTransitions) {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => root.classList.remove("theme-switching"));
+      });
+    }
   },
   applyLang(lang) {
     document.documentElement.setAttribute("lang", lang);
@@ -150,26 +157,23 @@ window.TrailUI = {
     const dict = I18N[lang] || I18N.it;
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const key = el.dataset.i18n;
-      if (dict[key]) {
-        el.textContent = dict[key];
-      }
+      if (dict[key]) el.textContent = dict[key];
     });
 
     document.querySelectorAll("[data-lang-opt]").forEach((el) => {
       el.classList.toggle("is-active", el.dataset.langOpt === lang);
     });
 
-    // Notifica eventuali script di pagina (Fase 4) per ri-renderizzare etichette dinamiche
     window.dispatchEvent(new CustomEvent("traillab:langchange", { detail: { lang } }));
   },
   init() {
-    this.applyTheme(this.getTheme());
+    this.applyTheme(this.getTheme(), false);
     this.applyLang(this.getLang());
 
     document.querySelectorAll(".js-theme-toggle").forEach((btn) => {
       btn.addEventListener("click", () => {
         const next = this.getTheme() === "dark" ? "light" : "dark";
-        this.applyTheme(next);
+        this.applyTheme(next, true);
       });
     });
 
@@ -184,46 +188,63 @@ window.TrailUI = {
 
 document.addEventListener("DOMContentLoaded", () => {
   window.TrailUI.init();
-  // Cursore circolare decorativo (solo dispositivi con mouse)
-  if (window.matchMedia("(pointer: fine)").matches) {
-    const cursor = document.createElement("div");
-    cursor.className = "custom-cursor";
-    cursor.setAttribute("aria-hidden", "true");
-    document.body.appendChild(cursor);
 
-    let mouseX = -100, mouseY = -100;
-    let isPressed = false;
-    let isHovering = false;
-
-    const updateTransform = () => {
-      const scale = isPressed ? 0.65 : (isHovering ? 1.45 : 1);
-      cursor.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%) scale(${scale})`;
-    };
-
-    document.addEventListener("mousemove", (e) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-      cursor.style.opacity = "1";
-      updateTransform();
-    });
-
-    document.addEventListener("mousedown", () => {
-      isPressed = true;
-      updateTransform();
-    });
-
-    document.addEventListener("mouseup", () => {
-      isPressed = false;
-      updateTransform();
-    });
-
-    document.addEventListener("mouseover", (e) => {
-      isHovering = Boolean(e.target.closest("a, button, select, .sector-card"));
-      updateTransform();
-    });
-
-    document.addEventListener("mouseleave", () => {
-      cursor.style.opacity = "0";
-    });
+  if (!window.matchMedia("(pointer: fine)").matches ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    return;
   }
+
+  const cursor = document.createElement("div");
+  cursor.className = "custom-cursor";
+  cursor.setAttribute("aria-hidden", "true");
+  document.body.appendChild(cursor);
+
+  let mouseX = -100;
+  let mouseY = -100;
+  let isVisible = false;
+  let isHovering = false;
+  let isPressed = false;
+  let rafId = null;
+
+  const flushPosition = () => {
+    cursor.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
+    rafId = null;
+  };
+
+  document.addEventListener("mousemove", (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    if (!isVisible) {
+      isVisible = true;
+      cursor.style.opacity = "1";
+    }
+    if (rafId === null) rafId = requestAnimationFrame(flushPosition);
+  }, { passive: true });
+
+  document.addEventListener("mousedown", () => {
+    if (!isPressed) {
+      isPressed = true;
+      cursor.classList.add("is-pressed");
+    }
+  }, { passive: true });
+
+  document.addEventListener("mouseup", () => {
+    if (isPressed) {
+      isPressed = false;
+      cursor.classList.remove("is-pressed");
+    }
+  }, { passive: true });
+
+  document.addEventListener("mouseover", (e) => {
+    const nextHover = Boolean(e.target.closest("a, button, select, .sector-card"));
+    if (nextHover !== isHovering) {
+      isHovering = nextHover;
+      cursor.classList.toggle("is-hovering", isHovering);
+    }
+  }, { passive: true });
+
+  document.addEventListener("mouseleave", () => {
+    isVisible = false;
+    cursor.style.opacity = "0";
+  }, { passive: true });
 });
