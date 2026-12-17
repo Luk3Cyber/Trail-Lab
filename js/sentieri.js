@@ -24,6 +24,22 @@ document.addEventListener("DOMContentLoaded", () => {
     }).addTo(map);
 
     markersLayer = L.layerGroup().addTo(map);
+    window.TrailAPI.enableTwoFingerPan(map, "map-generale");
+  }
+
+  function popolaFiltroZone() {
+    const current = filtroZona.value;
+    const allLabel = window.TrailAPI.getLang() === "en" ? "All sectors" : "Tutte le zone";
+    filtroZona.innerHTML = `<option value="tutte" data-i18n="opt_tutte_zone">${allLabel}</option>`;
+
+    tutteZone.forEach((z) => {
+      const opt = document.createElement("option");
+      opt.value = String(z.id);
+      opt.textContent = window.TrailAPI.translateZoneName(z.nome);
+      filtroZona.appendChild(opt);
+    });
+
+    filtroZona.value = current || "tutte";
   }
 
   function aggiornaMappa(sentieriFiltrati) {
@@ -43,10 +59,11 @@ document.addEventListener("DOMContentLoaded", () => {
       bounds.push([lat, lng]);
       const marker = window.TrailAPI.createSquareMarker(lat, lng, "#F26430");
       const linkLabel = lang === "en" ? "Open details" : "Apri dettagli";
+      const t = window.TrailAPI.translateTrail(s);
 
       marker.bindPopup(`
         <div style="font-family: sans-serif; color: #142221;">
-          <strong>${window.TrailAPI.escapeHTML(s.nome)}</strong><br>
+          <strong>${window.TrailAPI.escapeHTML(t.nome)}</strong><br>
           <span>${s.lunghezza_km} km &bull; +${s.dislivello_m} m</span><br>
           <a href="dettaglio.html?id=${s.id}" style="color: #d94e1f; font-weight: bold;">${linkLabel} &rarr;</a>
         </div>
@@ -108,13 +125,7 @@ document.addEventListener("DOMContentLoaded", () => {
       tutteZone = Array.isArray(zoneData) ? zoneData : [];
       tuttiSentieri = Array.isArray(sentieriData) ? sentieriData : [];
 
-      tutteZone.forEach((z) => {
-        const opt = document.createElement("option");
-        opt.value = String(z.id);
-        opt.textContent = z.nome;
-        filtroZona.appendChild(opt);
-      });
-
+      popolaFiltroZone();
       applicaFiltri();
     } catch (error) {
       const lang = window.TrailAPI.getLang();
@@ -138,6 +149,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   window.addEventListener("traillab:langchange", () => {
+    if (tutteZone.length) popolaFiltroZone();
     if (tuttiSentieri.length) applicaFiltri();
   });
 

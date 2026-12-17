@@ -1010,3 +1010,75 @@ select {
     display: none !important;
   }
 }
+
+/* Più spazio tra l'ultimo elemento della pagina e il footer */
+main {
+  flex: 1;
+  padding-bottom: 7.5rem;
+}
+
+.site-footer {
+  margin-top: 2rem;
+}
+
+/* Larghezza fissa delle voci di menu su tablet/desktop: nessun movimento nel cambio IT/EN */
+@media (min-width: 768px) {
+  .nav-link {
+    min-width: 118px;
+    text-align: center;
+    padding: 1.1rem 0.75rem;
+  }
+}
+
+/* Avviso touch per le mappe (2 dita) */
+.map-wrapper {
+  position: relative;
+}
+
+.map-touch-hint {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(20, 34, 33, 0.72);
+  color: #F2F5F3;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  text-align: center;
+  padding: 1rem;
+  z-index: 400;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.map-touch-hint.is-visible {
+  opacity: 1;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.controls-bar select,
+.controls-bar .btn {
+  height: 44px;
+  padding: 0 1.1rem;
+  line-height: 1;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+@media (min-width: 768px) {
+  .controls-bar .btn {
+    min-width: 175px;
+  }
+}
+
+#stato-dettaglio {
+  margin-bottom: 1.5rem;
+}

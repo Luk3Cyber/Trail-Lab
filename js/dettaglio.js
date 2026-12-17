@@ -28,6 +28,48 @@ document.addEventListener("DOMContentLoaded", () => {
     }).addTo(map);
 
     localLayer = L.layerGroup().addTo(map);
+    window.TrailAPI.enableTwoFingerPan(map, "map-dettaglio");
+  }
+
+  function mostraStatoInizialeVuoto() {
+    const lang = window.TrailAPI.getLang();
+    sentieroCorrente = null;
+    ultimiLuoghi = null;
+    erroreApi = false;
+
+    if (localLayer) {
+      localLayer.clearLayers();
+    }
+    if (poiBox) {
+      poiBox.innerHTML = "";
+    }
+
+    contenutoEl.hidden = true;
+    statoEl.hidden = false;
+    statoEl.innerHTML = `
+      <div class="glass-panel state-box">
+        ${lang === "en"
+          ? "Select a trail from the menu above to view its details, map and points of interest."
+          : "Seleziona un tracciato dal menu in alto per visualizzarne dettagli, mappa e punti di interesse."}
+      </div>
+    `;
+  }
+
+  function popolaSelettore() {
+    const lang = window.TrailAPI.getLang();
+    const currentVal = selettore.value;
+    const placeholder = lang === "en" ? "Select a trail..." : "Seleziona un tracciato...";
+
+    selettore.innerHTML =
+      `<option value="">${placeholder}</option>` +
+      tuttiSentieri
+        .map((s) => {
+          const t = window.TrailAPI.translateTrail(s);
+          return `<option value="${s.id}">${window.TrailAPI.escapeHTML(t.nome)}</option>`;
+        })
+        .join("");
+
+    selettore.value = currentVal || "";
   }
 
   function renderPoiUI() {
@@ -115,10 +157,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     try {
       const res = await fetch(`${WIKI_API_URL}?${params.toString()}`);
-
-      if (!res.ok) {
-        throw new Error(`HTTP ${res.status}`);
-      }
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
       const json = await res.json();
       ultimiLuoghi = (json.query && Array.isArray(json.query.geosearch))
@@ -133,32 +172,42 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  function mostraSentiero(sentiero) {
-    if (!sentiero) return;
-    sentieroCorrente = sentiero;
+  function aggiornaTestiSentiero(sentiero) {
+    const zonaOriginale = sentiero.zone ? sentiero.zone.nome : "Collina di Torino";
+    const zonaDescOriginale = sentiero.zone ? sentiero.zone.descrizione : "";
+    const t = window.TrailAPI.translateTrail(sentiero);
 
-    statoEl.hidden = true;
-    contenutoEl.hidden = false;
-
-    const zonaNome = sentiero.zone ? sentiero.zone.nome : "Collina di Torino";
-    const zonaDesc = sentiero.zone ? sentiero.zone.descrizione : "";
-
-    document.getElementById("det-zona").textContent = zonaNome;
-    document.getElementById("det-nome").textContent = sentiero.nome;
+    document.getElementById("det-zona").textContent = window.TrailAPI.translateZoneName(zonaOriginale);
+    document.getElementById("det-nome").textContent = t.nome;
 
     const badge = document.getElementById("det-difficolta");
     badge.className = window.TrailAPI.getBadgeClass(sentiero.difficolta);
     badge.textContent = window.TrailAPI.formatDifficolta(sentiero.difficolta);
 
+    document.getElementById("det-descrizione").textContent = t.descrizione;
+    document.getElementById("det-zona-desc").textContent = window.TrailAPI.translateZoneDesc(zonaOriginale, zonaDescOriginale);
+  }
+
+  function mostraSentiero(sentiero) {
+    if (!sentiero) {
+      mostraStatoInizialeVuoto();
+      return;
+    }
+
+    sentieroCorrente = sentiero;
+    statoEl.hidden = true;
+    contenutoEl.hidden = false;
+
+    aggiornaTestiSentiero(sentiero);
+
     document.getElementById("det-lunghezza").textContent = `${sentiero.lunghezza_km} km`;
     document.getElementById("det-dislivello").textContent = `+${sentiero.dislivello_m} m`;
     document.getElementById("det-lat").textContent = Number(sentiero.latitudine).toFixed(5);
     document.getElementById("det-lng").textContent = Number(sentiero.longitudine).toFixed(5);
-    document.getElementById("det-descrizione").textContent = sentiero.descrizione;
-    document.getElementById("det-zona-desc").textContent = zonaDesc;
 
     const lat = Number(sentiero.latitudine);
     const lng = Number(sentiero.longitudine);
+    const t = window.TrailAPI.translateTrail(sentiero);
 
     if (map && localLayer && !Number.isNaN(lat) && !Number.isNaN(lng)) {
       localLayer.clearLayers();
@@ -166,7 +215,7 @@ document.addEventListener("DOMContentLoaded", () => {
       map.setView([lat, lng], 13);
 
       const trailMarker = window.TrailAPI.createSquareMarker(lat, lng, "#F26430");
-      trailMarker.bindPopup(`<strong>${window.TrailAPI.escapeHTML(sentiero.nome)}</strong>`).openPopup();
+      trailMarker.bindPopup(`<strong>${window.TrailAPI.escapeHTML(t.nome)}</strong>`).openPopup();
       trailMarker.addTo(localLayer);
     }
 
@@ -194,16 +243,19 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
-      selettore.innerHTML = tuttiSentieri
-        .map((s) => `<option value="${s.id}">${window.TrailAPI.escapeHTML(s.nome)}</option>`)
-        .join("");
+      popolaSelettore();
 
       const params = new URLSearchParams(window.location.search);
       const idParam = params.get("id");
-      const scelto = tuttiSentieri.find((s) => String(s.id) === idParam) || tuttiSentieri[0];
+      const scelto = idParam ? tuttiSentieri.find((s) => String(s.id) === idParam) : null;
 
-      selettore.value = String(scelto.id);
-      mostraSentiero(scelto);
+      if (scelto) {
+        selettore.value = String(scelto.id);
+        mostraSentiero(scelto);
+      } else {
+        selettore.value = "";
+        mostraStatoInizialeVuoto();
+      }
     } catch (error) {
       const lang = window.TrailAPI.getLang();
       selettore.innerHTML = `<option value="">${lang === "en" ? "Loading error" : "Errore caricamento"}</option>`;
@@ -219,6 +271,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
   selettore.addEventListener("change", () => {
     const id = selettore.value;
+    if (!id) {
+      window.history.replaceState({}, "", "dettaglio.html");
+      mostraStatoInizialeVuoto();
+      return;
+    }
+
     const trovato = tuttiSentieri.find((s) => String(s.id) === id);
     if (trovato) {
       window.history.replaceState({}, "", `dettaglio.html?id=${trovato.id}`);
@@ -227,10 +285,12 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   window.addEventListener("traillab:langchange", () => {
+    if (tuttiSentieri.length) popolaSelettore();
     if (sentieroCorrente) {
-      const badge = document.getElementById("det-difficolta");
-      badge.textContent = window.TrailAPI.formatDifficolta(sentieroCorrente.difficolta);
+      aggiornaTestiSentiero(sentieroCorrente);
       renderPoiUI();
+    } else if (tuttiSentieri.length) {
+      mostraStatoInizialeVuoto();
     }
   });
 
