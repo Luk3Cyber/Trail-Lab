@@ -73,7 +73,7 @@ const I18N = {
     spec_settori: "SECTORS",
     spec_settori_val: "03 MACRO-AREAS",
     spec_percorsi: "ROUTES",
-    spec_percorsi_val: "08 TRAILS",
+    spec_percorsi_val: "15 TRAILS",
     spec_dislivelli: "ELEVATION",
     btn_esplora: "Explore Map & Trails",
     btn_schede: "Open Technical Sheets",
